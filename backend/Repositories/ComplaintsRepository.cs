@@ -79,6 +79,11 @@ namespace backend.Repositories
             await _context.SaveChangesAsync();
         }
 
+        public Complaints GetComplaintById(int id)
+        {
+            return _context.Complaints.FirstOrDefault(c => c.Id == id);
+        }
+
         //public string UpdateComplaint(int id, CreateComplaintDto complaint)
         //{
         //    var existingComplaint = _context.Complaints.FirstOrDefault(c => c.Id == id);

@@ -95,9 +95,21 @@ namespace backend.Models
 
         public DbSet<DuplicateComplaint> DuplicateComplaints { get; set; }
 
+        public DbSet<Users> Users { get; set; }
+
+        public DbSet<LoginResponse> LoginResponses { get; set; }
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
+
+            //modelBuilder.Entity<Users>().HasData([
+            //    new Users { Id = 1, Name = "Admin User", email = "admin@example.com", password = PasswordHas("hashed_password") }
+            //]);
+
+            modelBuilder.Entity<Users>()
+     .Property(u => u.Role)
+     .HasConversion<string>();
 
             modelBuilder.Entity<Complaints>()
                 .ToTable("Complaints");

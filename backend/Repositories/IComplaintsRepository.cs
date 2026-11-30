@@ -15,5 +15,6 @@ namespace backend.Repositories
     int complaintId,
     float[] embedding
 );
+        Complaints GetComplaintById(int id);
     }
 }
