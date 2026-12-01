@@ -56,8 +56,14 @@ export function App() {
           <Route element={<ProtectedRoute allowedRoles={["Admin"]} />}>
             <Route path="/admin/dashboard" element={<AdminDashboardPage />} />
             <Route path="/admin/users" element={<AdminUsersPage />} />
-            <Route path="/admin/coordinators/new" element={<AddCoordinatorPage />} />
-            <Route path="/admin/coordinators/:id" element={<CoordinatorDetailPage />} />
+            <Route
+              path="/admin/coordinators/new"
+              element={<AddCoordinatorPage />}
+            />
+            <Route
+              path="/admin/coordinators/:id"
+              element={<CoordinatorDetailPage />}
+            />
             <Route path="/admin/settings" element={<AdminSettingsPage />} />
           </Route>
 
